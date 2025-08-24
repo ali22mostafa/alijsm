@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة تحكم الإشعارات</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+  <h2>إرسال إشعار جديد</h2>
+  <input type="text" id="title" placeholder="عنوان الإشعار"><br><br>
+  <textarea id="body" placeholder="نص الإشعار"></textarea><br><br>
+  <input type="text" id="image" placeholder="رابط الصورة (اختياري)"><br><br>
+  <button onclick="sendNotification()">إرسال</button>
+
+  <script>
+    // 🔹 تهيئة Firebase
+   const firebaseConfig = {
+    apiKey: "AIzaSyBKtxMNJ3n_YIsy671sbhlk8Qm1yt5uSB4",
+    authDomain: "mostafa-products.firebaseapp.com",
+    projectId: "mostafa-products",
+    storageBucket: "mostafa-products.firebasestorage.app",
+    messagingSenderId: "841270845665",
+    appId: "1:841270845665:web:f2f857112688b8b8be57a0"
+  };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 🔹 دالة إضافة إشعار
+    function sendNotification() {
+      const title = document.getElementById("title").value;
+      const body = document.getElementById("body").value;
+      const image = document.getElementById("image").value;
+
+      db.collection("notifications").add({
+        title,
+        body,
+        image,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        alert("✅ تم إرسال الإشعار!");
+        document.getElementById("title").value = "";
+        document.getElementById("body").value = "";
+        document.getElementById("image").value = "";
+      });
+    }
+  </script>
+</body>
+</html>
